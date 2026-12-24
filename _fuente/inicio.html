@@ -1,0 +1,218 @@
+<main id="contenido">
+<!-- Plantilla de la portada para los tres idiomas. [[clave]] = texto de i18n.py · {{BLOQUE}} = lo genera generar.py -->
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="contenedor hero-grid">
+      <div>
+        <p class="etiqueta-hero">[[etiqueta]]</p>
+        <h1>[[h1]]</h1>
+        <p class="entradilla">[[entradilla]]</p>
+        <div class="hero-ctas">
+          <a href="{{REGISTRO}}" class="btn btn-principal btn-grande">[[cta]] {{I_FLECHA}}</a>
+          <a href="#como-funciona" class="btn btn-secundario btn-grande">[[cta2]]</a>
+        </div>
+        <p class="microcopy">[[micro]]</p>
+        {{RESENAS_MINI}}
+      </div>
+
+      <div>
+        <div class="movil" id="demo" aria-label="[[demo_aria]]" role="img">
+          <div class="movil-isla"></div>
+          <div class="movil-pantalla">
+            <div class="movil-barra"><span>9:41</span><span>5G ▮▮▮</span></div>
+            <div class="movil-cabecera"><div><strong>[[demo_titulo]]</strong><small>[[demo_sub]]</small></div><span class="chip chip-pend" id="demo-estado">Borrador</span></div>
+            <div class="movil-cuerpo">
+
+              <div class="demo-paso activo">
+                <div class="dictado-caja"><span id="demo-texto" data-frase="[[demo_frase]]"></span><span class="cursor"></span></div>
+                <div class="micro-zona">
+                  <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="micro">{{I_MIC}}</div>
+                  <p>[[demo_escuchando]]</p>
+                </div>
+              </div>
+
+              <div class="demo-paso">
+                <div class="barra-progreso"><i></i></div>
+                <div class="pensando">
+                  <div class="pensando-fila">{{I_CHECK}} [[demo_p1]]</div>
+                  <div class="pensando-fila">{{I_CHECK}} [[demo_p2]]</div>
+                  <div class="pensando-fila">{{I_CHECK}} [[demo_p3]]</div>
+                  <div class="pensando-fila">{{I_CHECK}} [[demo_p4]]</div>
+                </div>
+              </div>
+
+              <div class="demo-paso">
+                <div class="capitulo-mini">{{DEMO_PARTIDAS}}</div>
+                <div class="total-mini"><div><small>[[demo_total]]</small><b id="demo-total" data-total="{{DEMO_TOTAL_NUM}}">{{DEMO_TOTAL}}</b></div><span class="chip chip-ok">[[demo_guardado]]</span></div>
+              </div>
+
+              <div class="demo-paso">
+                <div class="pdf-listo">{{DEMO_PDF}}
+                  <div class="pdf-enviado">{{I_CHECK}} [[demo_enviado]]</div>
+                  <div class="acciones-pdf"><span class="dl">{{I_BAJAR}} PDF</span><span class="wa">{{I_MENSAJE}} WhatsApp</span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="demo-puntos" role="group" aria-label="[[cta2]]">
+          <button type="button" aria-label="[[demo_l1]]"></button><button type="button" aria-label="[[demo_l2]]"></button><button type="button" aria-label="[[demo_l3]]"></button><button type="button" aria-label="[[demo_l4]]"></button>
+        </div>
+        <p class="demo-leyenda" id="demo-leyenda" aria-live="polite" data-leyendas="[[demo_l1]]|[[demo_l2]]|[[demo_l3]]|[[demo_l4]]">[[demo_l1]]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO FUNCIONA ============ -->
+  <section class="seccion" id="como-funciona" aria-labelledby="t-como">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="antetitulo">[[s1_ante]]</span>
+          <h2 class="titulo-seccion" id="t-como">[[s1_h2]]</h2>
+        </div>
+        <p class="entradilla">[[s1_entr]]</p>
+      </div>
+      <ol class="pasos">{{PASOS}}</ol>
+    </div>
+  </section>
+
+  <!-- ============ FUNCIONES ============ -->
+  <section class="seccion" id="funciones" aria-labelledby="t-funciones">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="antetitulo">[[s2_ante]]</span>
+          <h2 class="titulo-seccion" id="t-funciones">[[s2_h2]]</h2>
+        </div>
+        <p class="entradilla">[[s2_entr]]</p>
+      </div>
+      <div class="funciones">{{FUNCIONES}}</div>
+    </div>
+  </section>
+
+  <!-- ============ TRADUCCIÓN ============ -->
+  <section class="seccion" id="idiomas" aria-labelledby="t-idiomas">
+    <div class="contenedor dos-columnas">
+      <div>
+        <span class="antetitulo">[[s3_ante]]</span>
+        <h2 class="titulo-seccion" id="t-idiomas">[[s3_h2]]</h2>
+        <p class="entradilla">[[s3_entr]]</p>
+        <p class="nota-idiomas">[[s3_nota]] <a href="{{ENLACE_TRADUCIR}}">[[s3_enlace]]</a></p>
+      </div>
+      <ul class="idiomas-lista" aria-label="Idiomas">{{IDIOMAS_CHIPS}}</ul>
+    </div>
+  </section>
+
+  <!-- ============ HERRAMIENTAS GRATIS ============ -->
+  <section class="seccion" id="herramientas" aria-labelledby="t-herramientas">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="antetitulo">[[s4_ante]]</span>
+          <h2 class="titulo-seccion" id="t-herramientas">[[s4_h2]]</h2>
+        </div>
+        <p class="entradilla">[[s4_entr]]</p>
+      </div>
+      <div class="ejemplos-rejilla">{{GUIAS}}</div>
+    </div>
+  </section>
+
+  <!-- ============ EJEMPLOS ============ -->
+  <section class="seccion" id="ejemplos" aria-labelledby="t-ejemplos">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="antetitulo">[[s5_ante]]</span>
+          <h2 class="titulo-seccion" id="t-ejemplos">[[s5_h2]]</h2>
+        </div>
+        <p class="entradilla">[[s5_entr]] <a href="{{RAIZ}}ejemplos/">[[ver_ejemplos]]</a>.</p>
+      </div>
+      <div class="ejemplos-rejilla">{{EJEMPLOS}}</div>
+    </div>
+  </section>
+
+  {{RESENAS}}
+
+  <!-- ============ PRECIO ============ -->
+  <section class="seccion" id="precios" aria-labelledby="t-precios">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="antetitulo">[[s7_ante]]</span>
+          <h2 class="titulo-seccion" id="t-precios">[[s7_h2]]</h2>
+        </div>
+        <p class="entradilla">[[s7_entr]]</p>
+      </div>
+      <div class="precios">
+        <div class="plan plan-principal">
+          <h3>[[plan_nombre]] <span class="plan-sello">[[plan_sello]]</span></h3>
+          <p class="plan-desc">[[plan_desc]]</p>
+          <div class="plan-precio"><s class="plan-antes">{{PRECIO_DESPUES}}</s><b>{{PRECIO_OFERTA}}</b><span>[[plan_unidad]]</span></div>
+          <p class="plan-nota">[[plan_nota]]</p>
+          <ul>{{PLAN_LISTA}}</ul>
+          <a href="{{REGISTRO}}" class="btn btn-principal btn-grande">[[plan_cta]]</a>
+          <p class="plan-garantia">[[plan_garantia]]</p>
+        </div>
+        <div class="plan">
+          <h3>[[emp_nombre]]</h3>
+          <p class="plan-desc">[[emp_desc]]</p>
+          <div class="plan-precio"><b>[[emp_precio]]</b></div>
+          <p class="plan-nota">[[emp_nota]]</p>
+          <ul>{{EMP_LISTA}}</ul>
+          <a href="{{WHATSAPP_EMPRESA}}" class="btn btn-secundario btn-grande" data-evento="whatsapp">[[emp_cta]]</a>
+        </div>
+      </div>
+      <p class="pie-precios">[[precios_pie]]</p>
+    </div>
+  </section>
+
+  <!-- ============ QUIÉN HAY DETRÁS ============ -->
+  <section class="seccion" id="quien" aria-labelledby="t-quien">
+    <div class="contenedor">
+      <span class="antetitulo">[[s8_ante]]</span>
+      <div class="fundador-bloque">
+        {{FOTO_FUNDADOR}}
+        <div>
+          <h2 id="t-quien" class="cita">[[s8_cita]]</h2>
+          <p class="firma">[[s8_firma]]</p>
+          <p class="firma" style="margin-top:12px">[[s8_duda]]</p>
+          <div class="respaldo">
+            <a href="{{WHATSAPP_URL}}" class="btn btn-secundario" data-evento="whatsapp">WhatsApp {{WHATSAPP_VISIBLE}}</a>
+            <a href="mailto:{{EMAIL}}" class="btn btn-secundario">{{EMAIL}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="antetitulo">[[s9_ante]]</span>
+          <h2 class="titulo-seccion" id="t-preguntas">[[s9_h2]]</h2>
+          {{FECHA_ACTUALIZADO}}
+        </div>
+      </div>
+      <div class="preguntas">{{PREGUNTAS}}</div>
+    </div>
+  </section>
+
+  <!-- ============ LLAMADA FINAL ============ -->
+  <section class="seccion final" aria-labelledby="t-final">
+    <div class="contenedor">
+      <h2 id="t-final">[[fin_h2]]</h2>
+      <p class="entradilla">[[fin_entr]]</p>
+      <div class="hero-ctas">
+        <a href="{{REGISTRO}}" class="btn btn-principal btn-grande">[[fin_cta]] {{I_FLECHA}}</a>
+        <a href="{{WHATSAPP_URL}}" class="btn btn-secundario btn-grande" data-evento="whatsapp">[[fin_cta2]]</a>
+      </div>
+      <p class="microcopy">[[fin_micro]]</p>
+    </div>
+  </section>
+</main>

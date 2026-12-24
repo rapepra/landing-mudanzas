@@ -45,11 +45,13 @@ OFERTA = {
 # No se marcan con datos estructurados a propósito: Google no permite marcar reseñas copiadas de otra web
 # (su ficha) y puede penalizarlo. Se muestran con enlace al perfil, que es lo que da confianza.
 RESENAS_GOOGLE = {
-    "url": "",               # enlace al perfil de Google de Presupuesta (p. ej. https://g.page/r/...)
-    "nota": "",              # nota media tal cual la muestra Google, p. ej. "5,0"
-    "total": 0,              # número total de reseñas
+    "url": "https://www.google.com/maps?cid=11402745401333784484",  # ficha de Google de Presupuesta
+    "nota": "",     # nota media tal cual la muestra Google, p. ej. "5,0". Vacía = no se enseña
+    "total": 0,     # número total de reseñas de la ficha
     "resenas": [
-        # {"autor": "Nombre A.", "estrellas": 5, "fecha": "2026-11", "texto": "Texto literal de la reseña"},
+        {"autor": "alex dediu", "estrellas": 5, "fecha": "diciembre de 2026", "texto": "Llevo tiempo usando Presupuesta para gestionar clientes y elaborar presupuestos de construcción y la experiencia está siendo muy positiva. Resulta práctica, clara y ayuda a tenerlo todo bien organizado."},
+        {"autor": "Dennis Lp", "estrellas": 5, "fecha": "diciembre de 2026", "texto": "Excelente para la gestión de clientes y realización de presupuestos de obras, muy recomendable"},
+        {"autor": "Marcos DG", "estrellas": 5, "fecha": "diciembre de 2026", "texto": "muy profesionales y me han ayudado a gestionar clientes y presupuestos 10/10"},
     ],
 }
 

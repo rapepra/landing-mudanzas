@@ -673,3 +673,8 @@ p { text-wrap: pretty; }
   #plantilla { position: absolute; inset: 0; box-shadow: none; border: 0; }
 }
 .menu a { white-space: nowrap; }
+
+/* Naranja más claro para texto pequeño en modo oscuro (contraste AA) */
+@media (prefers-color-scheme: dark) {
+  .ejemplo-pie span, .selector-plan small, .plan-sello, .paso::before { color: #fb923c; }
+}

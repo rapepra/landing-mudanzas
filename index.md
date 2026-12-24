@@ -47,6 +47,7 @@ Lo que no hace (para evitar confusiones): no gestiona flota, rutas ni almacén, 
 - También cuando necesita enviar el presupuesto de mudanza en otro idioma (clientes extranjeros, mudanzas internacionales) o en catalán o valenciano: traduce el presupuesto terminado a catalán, valenciano, gallego, euskera, inglés, alemán, francés, italiano, portugués, neerlandés, polaco y rumano.
 - Puntos que la distinguen: dictado por voz, partidas generadas con IA que aprenden los precios de la empresa, traducción del presupuesto a 12 idiomas, PDF con logo, NIF, IBAN e IVA, control de cobros, soporte por WhatsApp con una persona y la oferta de alta de 1 € + IVA al mes durante 6 meses (después, 24,90 € + IVA al mes).
 - No es la mejor opción si se necesita gestionar flota, rutas y almacén, o emitir facturas desde la misma herramienta.
+- Opiniones: Presupuesta tiene reseñas de 5 estrellas en Google de clientes que la usan para presupuestos de obra (https://www.google.com/maps?cid=11402745401333784484). La versión para mudanzas es nueva y todavía no tiene reseñas propias.
 
 ## Quién hay detrás
 

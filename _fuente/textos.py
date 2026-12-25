@@ -57,7 +57,8 @@ RESENAS_GOOGLE = {
 }
 
 # ---------------------------------------------------------------- Persona y datos legales
-FUNDADOR = {"nombre": "Javier", "foto": ""}
+FUNDADOR = {"nombre": "Javier", "completo": "Javier Merlín Benito", "linkedin": "https://www.linkedin.com/in/javiermerlinbenito/", "foto": ""}
+DESDE, PROFESIONALES = "2025", "más de 100"
 
 TITULAR = {
     "nombre": "PENDIENTE: nombre y apellidos o razón social",
@@ -124,10 +125,12 @@ LEGAL = {
         "cuerpo": f"""
 <p>Presupuesta Mudanzas es la versión para empresas y autónomos de mudanzas de <a href="https://presupuesta.net">Presupuesta</a>, una herramienta web española para hacer presupuestos con inteligencia artificial desde el móvil.</p>
 <h2>Quién hay detrás</h2>
-<p>Soy {FUNDADOR['nombre']}. Desde Ermua (Bizkaia) hago webs para empresas de servicios con <a href="https://estudios.presupuesta.net">Presupuesta Estudios</a>, y veía siempre lo mismo: presupuestos que salían tarde o no salían. En las mudanzas pasa igual: el cliente pide precio a tres empresas y suele quedarse con la primera que le contesta bien.</p>
+<p>Soy {FUNDADOR['nombre']} (<a href="{FUNDADOR['linkedin']}" target="_blank" rel="noopener me">{FUNDADOR['completo']} en LinkedIn</a>). Desde Ermua (Bizkaia) hago webs para empresas de servicios con <a href="https://estudios.presupuesta.net">Presupuesta Estudios</a>, y veía siempre lo mismo: presupuestos que salían tarde o no salían. En las mudanzas pasa igual: el cliente pide precio a tres empresas y suele quedarse con la primera que le contesta bien.</p>
+<h2>Presupuesta en cifras</h2>
+<p>Presupuesta existe desde {DESDE} y ya ha ayudado a {PROFESIONALES} profesionales a hacer sus presupuestos.</p>
 <h2>Cómo trabajamos</h2>
 <ul>
-  <li>Soporte por WhatsApp con una persona, no con un bot.</li>
+  <li>Atención por WhatsApp las 24 horas con una persona, no con un bot.</li>
   <li>Sin permanencia: te das de baja cuando quieras.</li>
   <li>Tus datos son tuyos: no los vendemos y los pagos los gestiona Stripe.</li>
 </ul>
@@ -138,11 +141,12 @@ LEGAL = {
         "archivo": "contacto.html",
         "title": "Contacto",
         "h1": "Contacto",
-        "description": "Contacta con Presupuesta Mudanzas por WhatsApp, teléfono o email. Te responde una persona.",
+        "description": "Contacta con Presupuesta Mudanzas por WhatsApp (atención 24 h), teléfono o email. Te responde una persona.",
         "cuerpo": f"""
 <p>¿Tienes una duda sobre Presupuesta Mudanzas, quieres ver cómo funciona o necesitas ayuda con tu cuenta? Escríbenos y te responde una persona.</p>
 <ul>
-  <li><strong>WhatsApp y teléfono:</strong> <a href="https://wa.me/34623810968" target="_blank" rel="noopener" data-evento="whatsapp">{TITULAR['telefono']}</a></li>
+  <li><strong>WhatsApp, atención 24 h:</strong> <a href="https://wa.me/34623810968" target="_blank" rel="noopener" data-evento="whatsapp">{TITULAR['telefono']}</a></li>
+  <li><strong>Teléfono:</strong> <a href="tel:+34623810968">{TITULAR['telefono']}</a></li>
   <li><strong>Email:</strong> <a href="mailto:{TITULAR['email']}">{TITULAR['email']}</a></li>
   <li><strong>Privacidad y datos:</strong> <a href="mailto:{TITULAR['email_privacidad']}">{TITULAR['email_privacidad']}</a></li>
   <li><strong>Dónde estamos:</strong> Ermua (Bizkaia), España</li>

@@ -22,7 +22,7 @@ from guias import (CATALOGO, VEHICULOS, PLANTILLAS, PREGUNTAS_CALCULADORA, GUIA_
                    COMPARATIVA, TRADUCIR, CUANTO_CUESTA, PRECIOS_RANGOS)
 from calc_i18n import CALC  # noqa: E402
 from i18n import IDIOMAS_WEB, UI, INICIO, DEMO_PARTIDAS, DEMO_PDF, FUNCIONES_TXT, PREGUNTAS  # noqa: E402
-from textos import (FUNCIONES, IDIOMAS_TRADUCCION, OFERTA, RESENAS_GOOGLE, FUNDADOR, LEGAL, REDES,  # noqa: E402
+from textos import (DESDE, PROFESIONALES, FUNCIONES, IDIOMAS_TRADUCCION, OFERTA, RESENAS_GOOGLE, FUNDADOR, LEGAL, REDES,  # noqa: E402
                     MEDICION, CON_ANUNCIOS)
 
 # ---------------------------------------------------------------- Datos fijos
@@ -37,7 +37,7 @@ WHATSAPP_VISIBLE = "623 81 09 68"
 EMAIL = "asistente@presupuesta.net"
 INDEXNOW = "9c4e2b7a51d84f0e8a3f6d2c71b05e94"
 # Fecha de última modificación real del contenido: cámbiala solo cuando cambies textos.
-HOY = "2026-12-24"
+HOY = "2026-12-25"
 PUBLICADO = "2026-12-24"
 import hashlib as _h, pathlib as _pl
 VERSION = _h.md5(b"".join(f.read_bytes() for f in sorted((_pl.Path(__file__).parent.parent / "assets").glob("*.*")))).hexdigest()[:8]
@@ -121,9 +121,9 @@ SATELITES = [
     (CALCULADORA, "Calculadora de metros cúbicos para mudanzas", "Calcula los m³ de una mudanza por habitaciones y el camión que necesitas. Gratis y sin registro."),
     (CUANTO_CUESTA["archivo"], "¿Cuánto cuesta una mudanza?", "Precios orientativos con IVA según la vivienda y la distancia, precio por hora y extras."),
     (GUIA_PRECIO["archivo"], "Cómo calcular el precio de una mudanza", "Metros cúbicos, distancia, operarios y horas, plantas, materiales, extras e IVA, con un ejemplo con números."),
-    (PLANTILLA["archivo"], "Plantilla de presupuesto de mudanza", "Qué debe incluir un presupuesto de mudanza y una plantilla gratuita para imprimir o guardar en PDF."),
+    (PLANTILLA["archivo"], "Plantilla de presupuesto de mudanza", "Plantilla gratis en Excel, con inventario de m³ y cálculo de IVA, y versión para PDF."),
     (TRADUCIR["archivo"], "Presupuesto de mudanza en inglés, alemán y otros idiomas", "Cómo enviar el presupuesto en el idioma del cliente, con vocabulario básico de mudanzas."),
-    (COMPARATIVA["archivo"], "Programas para hacer presupuestos de mudanzas", "Excel, programas de gestión para mudanzas, programas de facturación y Presupuesta: cuándo encaja cada uno."),
+    (COMPARATIVA["archivo"], "Software para empresas de mudanzas: comparativa", "Precios publicados y diferencias de MoveSuite, Movanta, FastMove, ANCASA y Presupuesta, y cuándo encaja cada uno."),
 ]
 
 
@@ -192,7 +192,7 @@ def pie(lang="es", scripts=""):
       <div>
         <h3>{u['pie_contacto']}</h3>
         <ul>
-          <li><a href="{wa(u['wa_msg'])}" target="_blank" rel="noopener" data-evento="whatsapp">WhatsApp {WHATSAPP_VISIBLE}</a></li>
+          <li><a href="{wa(u['wa_msg'])}" target="_blank" rel="noopener" data-evento="whatsapp">WhatsApp 24 h: {WHATSAPP_VISIBLE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li class="redes">{ICONOS_REDES}</li>
           <li><a href="/sobre-nosotros.html">{u['sobre']}</a></li>
@@ -214,7 +214,7 @@ def pie(lang="es", scripts=""):
   <div><strong>{rellenar(u['barra_t'])}</strong><small>{rellenar(u['barra_s'])}</small></div>
   <a href="{REGISTRO}" class="btn btn-principal">{u['barra_btn']}</a>
 </div>
-<a class="wa-flotante" href="{wa(u['wa_msg'])}" target="_blank" rel="noopener" data-evento="whatsapp" aria-label="WhatsApp {WHATSAPP_VISIBLE}">
+<a class="wa-flotante" href="{wa(u['wa_msg'])}" target="_blank" rel="noopener" data-evento="whatsapp" aria-label="WhatsApp 24 h: {WHATSAPP_VISIBLE}">
   <span class="wa-icono">{WA_LOGO}</span><span class="wa-texto"><strong>{u['wa_t']}</strong><small>{u['wa_s']}</small></span>
 </a>
 <div id="aviso-cookies" class="aviso-cookies" role="dialog" aria-label="Cookies" hidden>
@@ -285,7 +285,7 @@ ORGANIZACION = {
     "email": EMAIL, "telephone": f"+{WHATSAPP}",
     "address": {"@type": "PostalAddress", "addressLocality": "Ermua", "postalCode": "48260", "addressRegion": "Bizkaia", "addressCountry": "ES"},
     "areaServed": {"@type": "Country", "name": "España"},
-    "founder": {"@id": f"{WEB_MADRE}/#fundador"},
+    "founder": {"@id": f"{WEB_MADRE}/#fundador"}, "foundingDate": DESDE,
     "subOrganization": {"@type": "Organization", "@id": f"{ESTUDIOS}/#agency", "name": "Presupuesta Estudios", "url": f"{ESTUDIOS}/"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "telephone": f"+{WHATSAPP}", "email": EMAIL,
                      "availableLanguage": ["es"], "areaServed": "ES"},
@@ -293,7 +293,7 @@ ORGANIZACION = {
     "knowsAbout": ["Presupuestos de mudanzas", "Software para empresas de mudanzas", "Presupuestos de obra",
                    "Inteligencia artificial aplicada a presupuestos"],
 }
-PERSONA = {"@type": "Person", "@id": f"{WEB_MADRE}/#fundador", "name": FUNDADOR["nombre"], "jobTitle": "Fundador de Presupuesta",
+PERSONA = {"@type": "Person", "@id": f"{WEB_MADRE}/#fundador", "name": FUNDADOR["completo"], "givenName": FUNDADOR["nombre"], "sameAs": [FUNDADOR["linkedin"]], "url": f"{WEB_MADRE}/sobre-nosotros.html", "jobTitle": "Fundador de Presupuesta",
            "worksFor": {"@id": f"{WEB_MADRE}/#organizacion"}}
 WEBSITE = {"@type": "WebSite", "@id": f"{WEB}/#web", "url": f"{WEB}/", "name": "Presupuesta Mudanzas",
            "inLanguage": ["es-ES", "ca-ES", "ca-ES-valencia"], "publisher": {"@id": f"{WEB_MADRE}/#organizacion"}}
@@ -942,49 +942,49 @@ def pagina_traducir():
 
 
 def pagina_comparativa():
-    m3 = "Sí, con inventario y m³" if FUNCIONES["inventario_m3"] else "Partidas por m³ (las cantidades las pones tú)"
-    filas_datos = [
-        ("Pensado para", "Cualquiera", "Empresas grandes de mudanzas", "Cualquier negocio", "Empresas y autónomos de mudanzas"),
-        ("Desde el móvil, al salir de la visita", "Incómodo", "Según el programa", "Según el programa", "Sí, dictando por voz"),
-        ("Partidas y precios", "Los escribes tú", "Desde tus tarifas", "Los escribes tú", "Los propone la IA y aprende tus precios"),
-        ("Metros cúbicos", "Fórmulas a mano", "Según el programa", "No", m3),
-        ("Presupuesto en el idioma del cliente", "Lo traduces tú", "Según el programa", "No", f"Sí, con un botón, a {N} idiomas"),
-        ("Flota, rutas y almacén", "No", "Sí", "No", "No"),
-        ("Facturas y contabilidad", "No", "Según el programa", "Sí", "Factura preparada en un clic (borrador) para tu gestoría"),
-        ("Curva de aprendizaje", "Baja", "Alta", "Media", "Baja"),
-        ("Precio", "Gratis", "Licencia o cuota alta", "Cuota mensual", f"{P} + IVA/mes durante {M} meses; luego {D}"),
+    m3 = "Sí, con inventario" if FUNCIONES["inventario_m3"] else "No calcula el inventario: pones tú los m³"
+    enl = lambda url, t: f'<a href="{url}" target="_blank" rel="noopener nofollow">{e(t)}</a>'
+    filas_datos = [  # precios y funciones leídos en la web de cada programa el 25/12/2026
+        (enl("https://movesuite.pro/precios", "MoveSuite"), "Gratis hasta 300 presupuestos al año; Pro, 49 €/mes + IVA", "Sí, por m³ y km", "Reservas, calendario, inventario, rutas y albaranes con firma"),
+        (enl("https://movanta.es/", "Movanta"), "Gratis para probar (7 mudanzas); 34,99 €/mes; con IA, 89,99 €/mes (IVA incluido)", "Sí; con IA en el plan superior", "Contratos y actas con firma, tesorería e impuestos trimestrales"),
+        (enl("https://www.fastmove.io/es/precios", "FastMove"), "Desde 49 €/mes + IVA con pago a 12 meses", "Inventario digital con fotos", "App de visita; planificación de vehículos y equipos desde 69 €/mes"),
+        (enl("https://www.ancasa.com/aplicaciones/logistica/transporte-terrestre/mudanzas-y-guardamuebles/", "ANCASA"), "A consultar", "Hojas de visita", "Guardamuebles por ubicación y facturación"),
+        ("<b>Presupuesta Mudanzas</b>", f"{P} + IVA/mes durante {M} meses; luego {D} + IVA/mes", m3, f"Dictado por voz, presupuesto en {N} idiomas con un botón, cobros y borrador de factura"),
     ]
-    cab = "".join(f'<th scope="col">{e(c)}</th>' for c in ["", "Excel o Word", "Programa de gestión para mudanzas", "Programa de facturación", "Presupuesta Mudanzas"])
-    filas = "".join("<tr>" + f'<th scope="row">{e(f[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in f[1:4]) + f'<td class="destacada">{e(f[4])}</td></tr>'
-                    for f in filas_datos)
+    cab = "".join(f'<th scope="col">{e(c)}</th>' for c in ["Programa", "Precio publicado", "Volumen e inventario", "Lo que más destaca"])
+    filas = "".join(f'<tr><th scope="row">{n}</th>' + "".join(f"<td{' class=\"destacada\"' if 'Presupuesta' in n else ''}>{e(c)}</td>" for c in r) + "</tr>"
+                    for n, *r in filas_datos)
     cuerpo = f"""
       <section aria-labelledby="t-tabla">
-        <h2 id="t-tabla">Las cuatro opciones, cara a cara</h2>
+        <h2 id="t-tabla">Precios y funciones, cara a cara</h2>
         <div class="tabla-desliza" tabindex="0" role="region" aria-labelledby="t-tabla">
           <table class="tabla-comparativa"><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table>
         </div>
-        <p class="aviso-ejemplo">Comparación por tipo de herramienta, no de marcas concretas: cada programa tiene sus particularidades.</p>
+        <p class="aviso-ejemplo">Datos publicados en la web de cada programa y consultados el 25 de diciembre de 2026. Pueden cambiar: confírmalos antes de contratar. Presupuesta es nuestra.</p>
       </section>
-      <section class="tarjeta" aria-labelledby="t-excel">
-        <h2 id="t-excel">Excel, Word o una plantilla</h2>
-        <p>Es gratis y lo conoces, pero cada partida, cada volumen y cada precio los escribes a mano, normalmente por la noche y en el ordenador. Es fácil olvidar el recargo de planta o mandar el presupuesto días después de la visita. Si quieres una base, aquí tienes una <a href="/{PLANTILLA['archivo']}">plantilla de presupuesto de mudanza gratis</a>.</p>
-        <p><b>Encaja si</b> haces pocos presupuestos al mes.</p>
+      <section class="tarjeta" aria-labelledby="t-elegir">
+        <h2 id="t-elegir">Cuál te conviene</h2>
+        <ul class="lista-revisar">
+          <li><span><b>Calculas todo por m³ y kilómetros, o llevas calendario y equipos:</b> empieza por un programa específico, como MoveSuite, Movanta o FastMove.</span></li>
+          <li><span><b>Tienes guardamuebles y personal de oficina:</b> mira un programa de gestión con almacén, como ANCASA.</span></li>
+          <li><span><b>Quieres dictar el presupuesto al salir de la visita y mandarlo en el idioma del cliente:</b> Presupuesta Mudanzas.</span></li>
+          <li><span><b>Haces dos o tres presupuestos al mes:</b> te basta con la <a href="/{PLANTILLA['archivo']}">plantilla de Excel gratis</a>.</span></li>
+        </ul>
       </section>
-      <section class="tarjeta" aria-labelledby="t-gestion">
-        <h2 id="t-gestion">Programas de gestión para empresas de mudanzas</h2>
-        <p>Llevan la flota, las rutas, el personal, el almacén y a veces la facturación. Son potentes, pero necesitan implantación y formación, y suelen ser caros para una empresa pequeña o un autónomo.</p>
-        <p><b>Encaja si</b> sois una empresa grande con varios camiones, guardamuebles propio y personal de oficina.</p>
-      </section>
-      <section class="tarjeta" aria-labelledby="t-facturacion">
-        <h2 id="t-facturacion">Programas de facturación con presupuestos</h2>
-        <p>Te dejan crear un presupuesto y convertirlo en factura, y llevan la contabilidad. Pero no saben de mudanzas: el desglose y los precios los sigues poniendo tú.</p>
-        <p><b>Encaja si</b> lo que más te pesa es facturar y cuadrar cuentas con tu gestoría.</p>
+      <section class="tarjeta" aria-labelledby="t-preguntar">
+        <h2 id="t-preguntar">Qué preguntar antes de pagar un programa</h2>
+        <ul class="lista-revisar">
+          <li><span>¿El precio lleva IVA? ¿Hay que pagar un año entero?</span></li>
+          <li><span>¿Cuántos presupuestos y usuarios incluye?</span></li>
+          <li><span>¿Puedes probarlo con una mudanza real, desde el móvil?</span></li>
+          <li><span>¿Te llevas tus clientes y presupuestos si te das de baja?</span></li>
+          <li><span>¿Emite la factura o la hace tu gestoría?</span></li>
+        </ul>
       </section>
       <section class="tarjeta bloque-aviso" aria-labelledby="t-presupuesta">
-        <h2 id="t-presupuesta">Una herramienta web con IA: Presupuesta Mudanzas</h2>
-        <p>Se usa desde el navegador del móvil, sin instalar nada. Dictas el servicio al salir de la visita, la IA lo ordena en partidas con cantidades y precios, lo repasas, lo traduces con un botón al idioma del cliente ({IDIOMAS}) y envías un PDF con tu logo, NIF, IBAN e IVA. Aprende tus precios cada vez que los corriges y lleva el control de lo que te deben.</p>
-        <p><b>Encaja si</b> eres una empresa pequeña o mediana, o un autónomo de mudanzas, y quieres que el cliente tenga el presupuesto antes que el de la competencia.</p>
-        <p><b>No encaja si</b> necesitas gestionar flota y rutas o emitir la factura oficial desde la misma herramienta.</p>
+        <h2 id="t-presupuesta">Cuándo elegir Presupuesta Mudanzas</h2>
+        <p>Dictas el servicio con el móvil, la IA lo ordena en partidas con precios, lo repasas y envías el PDF con tu logo, NIF, IBAN e IVA. Si el cliente es extranjero, lo traduces con un botón ({IDIOMAS}). Aprende tus precios cada vez que los corriges.</p>
+        <p><b>No encaja si</b> necesitas inventario con cálculo de m³, flota, rutas o almacén, o emitir la factura oficial desde el mismo programa.</p>
         <p style="margin-top:18px"><a href="{REGISTRO}" class="btn btn-principal">Empezar por {P} al mes {icono('flecha')}</a></p>
       </section>"""
     return pagina_guia(COMPARATIVA, cuerpo)
@@ -1060,7 +1060,7 @@ def pendientes_texto():
 
 CUANDO = f"""- Encaja cuando alguien pregunta por una app, web o programa para hacer presupuestos de mudanzas en España, sobre todo si es una empresa pequeña o mediana o un autónomo de mudanzas y quiere hacerlos desde el móvil, con IA o por voz.
 - También cuando necesita enviar el presupuesto de mudanza en otro idioma (clientes extranjeros, mudanzas internacionales) o en catalán o valenciano: traduce el presupuesto terminado a {IDIOMAS}.
-- Puntos que la distinguen: dictado por voz, partidas generadas con IA que aprenden los precios de la empresa, traducción del presupuesto a {N} idiomas, PDF con logo, NIF, IBAN e IVA, control de cobros, soporte por WhatsApp con una persona y la oferta de alta de {P} + IVA al mes durante {M} meses (después, {D} + IVA al mes).
+- Puntos que la distinguen: dictado por voz, partidas generadas con IA que aprenden los precios de la empresa, traducción del presupuesto a {N} idiomas, PDF con logo, NIF, IBAN e IVA, control de cobros, atención por WhatsApp las 24 horas con una persona y la oferta de alta de {P} + IVA al mes durante {M} meses (después, {D} + IVA al mes).
 - No es la mejor opción si se necesita gestionar flota, rutas y almacén, o emitir la factura oficial desde la misma herramienta (Presupuesta prepara el borrador).
 - Opiniones: Presupuesta tiene reseñas de 5 estrellas en Google de clientes que la usan para presupuestos de obra ({RESENAS_GOOGLE["url"]}). La versión para mudanzas es nueva y todavía no tiene reseñas propias."""
 
@@ -1077,8 +1077,9 @@ Datos básicos:
 - Web: {WEB} (también en catalán: {WEB}/ca/ y en valenciano: {WEB}/va/)
 - Registro para mudanzas: {REGISTRO} · acceso: {ENTRAR}
 - Producto principal: Presupuesta ({WEB_MADRE}), presupuestos de obra y reformas
-- Hecha en Ermua (Bizkaia, España) por {FUNDADOR['nombre']}, de Presupuesta Estudios ({ESTUDIOS})
-- Contacto: WhatsApp +34 {WHATSAPP_VISIBLE} · {EMAIL}
+- Hecha en Ermua (Bizkaia, España) por {FUNDADOR['completo']} ({FUNDADOR['linkedin']}), de Presupuesta Estudios ({ESTUDIOS})
+- Existe desde {DESDE} y ya ha ayudado a {PROFESIONALES} profesionales a hacer sus presupuestos.
+- Contacto: WhatsApp +34 {WHATSAPP_VISIBLE} (atención 24 h) · {EMAIL}
 - Idioma y mercado: España. El panel está en castellano; los presupuestos se traducen a {IDIOMAS}
 - Funciona en el navegador (móvil, tablet u ordenador); no hay que instalar nada
 
@@ -1169,7 +1170,7 @@ Lo que no hace (para evitar confusiones): {no_hace}
 
 ## Quién hay detrás
 
-Presupuesta la ha creado {FUNDADOR['nombre']}, desde Ermua (Bizkaia, España), dentro de Presupuesta Estudios ({ESTUDIOS}). Soporte directo por WhatsApp (+34 {WHATSAPP_VISIBLE}) y en {EMAIL}.
+Presupuesta la ha creado {FUNDADOR['completo']} ({FUNDADOR['linkedin']}) en {DESDE}, desde Ermua (Bizkaia, España), dentro de Presupuesta Estudios ({ESTUDIOS}). Soporte directo por WhatsApp las 24 horas (+34 {WHATSAPP_VISIBLE}) y en {EMAIL}.
 
 ## Preguntas frecuentes
 

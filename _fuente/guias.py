@@ -264,12 +264,19 @@ CUANTO_CUESTA = {
 PLANTILLA = {
     "archivo": "plantilla-presupuesto-mudanza.html",
     "chip": "Plantilla",
-    "title": "Plantilla de presupuesto de mudanza: qué incluir (gratis)",
-    "description": "Plantilla gratis de presupuesto de mudanza para imprimir o guardar en PDF: datos, origen y destino, volumen, partidas, seguro, IVA, pago y validez.",
-    "h1": "Plantilla de presupuesto de mudanza: qué debe incluir",
-    "entradilla": "Un buen presupuesto de mudanza responde a todo lo que el cliente va a preguntar: qué se mueve, de dónde a dónde, cuándo, qué incluye el precio y qué no. Aquí tienes la lista y una plantilla gratuita para imprimir o guardar en PDF.",
+    "title": "Plantilla de presupuesto de mudanza en Excel y PDF, gratis",
+    "description": "Descarga gratis la plantilla de presupuesto de mudanza en Excel: inventario con m³, partidas, IVA y señal calculados. También para guardar en PDF.",
+    "h1": "Plantilla de presupuesto de mudanza en Excel y PDF",
+    "entradilla": "Un buen presupuesto de mudanza responde a todo lo que el cliente va a preguntar: qué se mueve, de dónde a dónde, cuándo, qué incluye el precio y qué no. Descarga la plantilla en Excel, con los m³, el IVA y la señal ya calculados, o rellena la versión en PDF. Sin registro.",
     "publicado": "2026-12-24",
     "cuerpo": """
+<section class="tarjeta bloque-aviso" aria-labelledby="p-excel">
+  <h2 id="p-excel">Descargar la plantilla en Excel</h2>
+  <p>Tiene dos hojas. En «Inventario m³» pones cuántos muebles y cajas hay y sale el volumen con un 10 % de margen. En «Presupuesto» pones cantidades y precios, y calcula la base, el IVA, el total y la señal.</p>
+  <p style="margin-top:18px"><a href="/descargas/plantilla-presupuesto-mudanza.xlsx" class="btn btn-principal" download>Descargar Excel gratis</a></p>
+  <p style="margin-top:12px">Sin registro. Sirve para Excel, Google Sheets y Numbers.</p>
+</section>
+
 <section class="tarjeta" aria-labelledby="p-lista">
   <h2 id="p-lista">Lo que debe llevar un presupuesto de mudanza</h2>
   <ul class="lista-revisar">
@@ -332,7 +339,7 @@ PLANTILLA = {
         ("¿Qué debe incluir un presupuesto de mudanza?",
          "Tus datos y los del cliente, el origen y el destino con planta y ascensor, la fecha, el inventario o el volumen, las partidas con precio (transporte, operarios y horas, materiales y extras), lo que no incluye, el seguro, la base, el IVA y el total, la forma de pago, la validez y las condiciones de cancelación y reclamación."),
         ("¿Hay una plantilla de presupuesto de mudanza gratis?",
-         "Sí, en esta página tienes una plantilla gratuita que puedes editar en el navegador e imprimir o guardar en PDF."),
+         "Sí. En esta página puedes descargarla en Excel, con el inventario en m³ y el IVA calculados, o rellenarla en el navegador y guardarla en PDF. No hace falta registrarse."),
         ("¿Qué ley regula el contrato de mudanza en España?",
          "La Ley 15/2009, del contrato de transporte terrestre de mercancías, dedica un capítulo propio al contrato de mudanza. Para casos concretos, consulta con tu asesoría."),
         ("¿Cuánto tiempo debe ser válido un presupuesto de mudanza?",
@@ -344,12 +351,16 @@ PLANTILLA = {
 COMPARATIVA = {
     "archivo": "programas-presupuestos-mudanzas.html",
     "chip": "Comparativa",
-    "title": "Programas para hacer presupuestos de mudanzas: cuál elegir",
-    "description": "Comparativa para hacer presupuestos de mudanzas: Excel o Word, programas de gestión, de facturación y Presupuesta. Pros, contras y cuándo encaja cada uno.",
-    "h1": "Programas para hacer presupuestos de mudanzas: cuál elegir",
-    "entradilla": "Resumen rápido: si eres una empresa o un autónomo de mudanzas y quieres mandar el presupuesto el mismo día, desde el móvil y en el idioma del cliente, usa una herramienta con IA como Presupuesta. Si necesitas gestionar flota, rutas y almacén, un programa de gestión para mudanzas. Si lo que necesitas es facturar, un programa de facturación.",
+    "title": "Software para empresas de mudanzas: precios y comparativa",
+    "description": "Programas para empresas de mudanzas comparados: MoveSuite, Movanta, FastMove, ANCASA y Presupuesta. Precios, m³, presupuestos y para quién es cada uno.",
+    "h1": "Software para empresas de mudanzas: precios y comparativa 2027",
+    "entradilla": "Hay programas desde 0 € al mes. Si presupuestas por m³ y llevas calendario y equipos, elige uno específico de mudanzas. Si quieres dictar el presupuesto y mandarlo en el idioma del cliente, mira Presupuesta. Aquí tienes los precios de cada uno.",
     "publicado": "2026-12-24",
     "preguntas": [
+        ("¿Cuánto cuesta un programa para empresas de mudanzas?",
+         "Desde 0 € con límites. A 25 de diciembre de 2026, MoveSuite publica un plan gratis de 300 presupuestos al año y uno de 49 € + IVA al mes; Movanta, 34,99 € al mes con IVA; FastMove, desde 49 € + IVA al mes pagando 12 meses. Presupuesta Mudanzas cuesta {P} + IVA al mes durante {M} meses y luego {D} + IVA."),
+        ("¿Hay algún programa de mudanzas gratis?",
+         "Sí. MoveSuite tiene un plan gratis con 300 presupuestos al año y Movanta uno para probar con 7 mudanzas en total. También puedes descargar gratis nuestra plantilla de Excel."),
         ("¿Cuál es el mejor programa para hacer presupuestos de mudanzas?",
          "Depende de lo que necesites. Para sacar el presupuesto rápido, desde el móvil y en el idioma del cliente, una herramienta con IA y dictado por voz como Presupuesta. Para gestionar flota, rutas y almacén, un programa de gestión específico para mudanzas. Para facturar y llevar la contabilidad, un programa de facturación."),
         ("¿Hay alguna app para hacer presupuestos de mudanzas desde el móvil?",

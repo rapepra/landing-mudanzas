@@ -173,7 +173,7 @@ def pie(lang="es", scripts=""):
         <p class="pie-idiomas"><span>{u['otro_idioma']}:</span> {idiomas}</p>
       </div>
       <div>
-        <h4>{u['pie_producto']}</h4>
+        <h3>{u['pie_producto']}</h3>
         <ul>
           <li><a href="{inicio_de(lang)}#como-funciona">{u['m_como']}</a></li>
           <li><a href="{inicio_de(lang)}#funciones">{u['m_funciones']}</a></li>
@@ -186,11 +186,11 @@ def pie(lang="es", scripts=""):
         </ul>
       </div>
       <div>
-        <h4>{u['pie_guias']}</h4>
+        <h3>{u['pie_guias']}</h3>
         <ul>{guias}{ej}<li><a href="/ejemplos/">Ejemplos de presupuestos de mudanza</a></li></ul>
       </div>
       <div>
-        <h4>{u['pie_contacto']}</h4>
+        <h3>{u['pie_contacto']}</h3>
         <ul>
           <li><a href="{wa(u['wa_msg'])}" target="_blank" rel="noopener" data-evento="whatsapp">WhatsApp {WHATSAPP_VISIBLE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -548,9 +548,9 @@ def pagina_ejemplo(x):
             <div class="pdf-emisor"><span class="pdf-logo" style="display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">{e(emp['iniciales'])}</span><div><strong>{e(emp['nombre'])}</strong><small>{e(emp['datos'])}<br>{e(emp['contacto'])}</small></div></div>
             <div class="pdf-num"><small>PRESUPUESTO</small><b>{e(x['numero'])}</b><small>Fecha {fecha_es(HOY)} · Válido hasta {validez}</small></div>
           </div>
-          <h4>Cliente y servicio</h4>
+          <h3>Cliente y servicio</h3>
           <p>{e(x['cliente'])} · {e(x['servicio'])}</p>
-          <h4>Resumen por capítulos</h4>
+          <h3>Resumen por capítulos</h3>
           {resumen_caps}
           <div class="pdf-lin"><span>Base imponible</span><span>{euros(bimp)}</span></div>
           <div class="pdf-lin"><span>IVA {x['iva']} %</span><span>{euros(iva)}</span></div>

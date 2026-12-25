@@ -188,7 +188,7 @@ p { text-wrap: pretty; }
 }
 
 /* ---------- Hero ---------- */
-.hero { padding: clamp(48px, 8vw, 104px) 0 clamp(64px, 9vw, 112px); }
+.hero { padding: clamp(40px, 5vw, 72px) 0 clamp(64px, 9vw, 112px); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; position: relative; }
 .hero h1 { font-size: clamp(40px, 6.2vw, 76px); margin-bottom: 24px; }
 .hero h1 span { color: var(--brand); display: block; }
@@ -233,7 +233,7 @@ p { text-wrap: pretty; }
 }
 .micro svg { width: 32px; height: 32px; }
 .ondas { display: flex; gap: 4px; height: 26px; align-items: center; }
-.ondas i { width: 4px; border-radius: 4px; background: var(--brand); animation: onda 1s ease-in-out infinite; }
+.ondas i { width: 4px; height: 24px; border-radius: 4px; background: var(--brand); animation: onda 1s ease-in-out infinite; }
 .ondas i:nth-child(2) { animation-delay: .1s } .ondas i:nth-child(3) { animation-delay: .2s } .ondas i:nth-child(4) { animation-delay: .3s }
 .ondas i:nth-child(5) { animation-delay: .4s } .ondas i:nth-child(6) { animation-delay: .5s } .ondas i:nth-child(7) { animation-delay: .6s }
 .micro-zona p { font-size: 14px; color: var(--muted); font-weight: 600; }
@@ -283,9 +283,9 @@ p { text-wrap: pretty; }
 .acciones-pdf .dl { background: var(--surface); border: 1.5px solid var(--line); }
 .acciones-pdf svg { width: 18px; height: 18px; }
 
-.demo-puntos { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-.demo-puntos button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: var(--line); padding: 0; transition: width .3s, background-color .3s; }
-.demo-puntos button.activo { width: 28px; border-radius: 99px; background: var(--brand); }
+.demo-puntos { display: flex; justify-content: center; gap: 0; margin-top: 11px; }
+.demo-puntos button { width: 24px; height: 24px; border-radius: 99px; border: 0; background: var(--line); background-clip: content-box; padding: 7px; transition: width .3s, background-color .3s; }
+.demo-puntos button.activo { width: 42px; background-color: var(--brand); }
 .demo-leyenda { text-align: center; color: var(--muted); font-size: 15px; margin-top: 10px; min-height: 24px; }
 
 
@@ -321,9 +321,9 @@ p { text-wrap: pretty; }
 .panel-numero b { display: block; white-space: nowrap; font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 23px); font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .panel-numero small { font-size: 13px; color: var(--muted); }
 .panel-numero.destacado { background: var(--brand); border-color: transparent; color: #fff; }
-.panel-numero.destacado span, .panel-numero.destacado small { color: rgba(255, 255, 255, .85); }
+.panel-numero.destacado span, .panel-numero.destacado small { color: #fff; }
 .para-hoy { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; }
-.para-hoy h4 { font-size: 20px; margin-bottom: 8px; }
+.para-hoy h3 { font-size: 20px; margin-bottom: 8px; }
 .aviso-fila { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
 .aviso-fila:first-of-type { border-top: 0; }
 .aviso-icono { width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -421,7 +421,7 @@ p { text-wrap: pretty; }
 /* ---------- Pie ---------- */
 .pie { padding: 64px 0 40px; border-top: 1px solid var(--line); font-size: 15.5px; }
 .pie-grid { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 32px; }
-.pie h4 { font-family: var(--font-sans); font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.pie h3 { font-family: var(--font-sans); font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .pie ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
 .pie a { text-decoration: none; }
 .pie a:hover { color: var(--brand); }
@@ -444,17 +444,17 @@ p { text-wrap: pretty; }
 
 /* ---------- Aviso de cookies (discreto) ---------- */
 .aviso-cookies {
-  position: fixed; left: 16px; bottom: 16px; z-index: 70; max-width: 340px;
+  position: fixed; left: 16px; bottom: 16px; z-index: 70; max-width: min(660px, calc(100vw - 300px));
   display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
   box-shadow: 0 8px 24px rgba(31, 29, 26, .10); font-size: 13.5px; line-height: 1.45;
 }
 .aviso-cookies[hidden] { display: none; }
-.aviso-cookies p { color: var(--muted); flex: 1 1 180px; }
+.aviso-cookies p { color: var(--muted); flex: 1 1 auto; }
 .aviso-cookies a { color: var(--ink); }
 .aviso-cookies div { display: flex; gap: 6px; }
 .aviso-cookies .btn { height: 34px; padding: 0 14px; font-size: 13.5px; }
-@media (max-width: 760px) { .aviso-cookies { left: 10px; right: 10px; max-width: none; bottom: 86px; } }
+@media (max-width: 760px) { .aviso-cookies { left: 10px; right: 10px; max-width: none; bottom: 86px; }.aviso-cookies p { flex: 1 1 180px; } }
 
 /* ==========================================================================
    Páginas de ejemplo
@@ -530,7 +530,7 @@ p { text-wrap: pretty; }
 .pdf-maqueta small { color: #6b655d; display: block; line-height: 1.5; font-size: 13px; }
 .pdf-maqueta .pdf-num { text-align: right; }
 .pdf-maqueta .pdf-num b { font-family: var(--font-display); font-size: 22px; color: var(--pdf-color, #c2410c); display: block; }
-.pdf-maqueta h4 { font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b655d; margin: 16px 0 6px; }
+.pdf-maqueta h4, .pdf-maqueta h3 { font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b655d; margin: 16px 0 6px; }
 .pdf-maqueta .pdf-lin { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #f1ede6; }
 .pdf-maqueta .pdf-tot { display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; padding-top: 12px; font-family: var(--font-display); }
 .pdf-maqueta .pdf-pago { background: #fbfaf7; border: 1px solid #e7e1d8; border-radius: 12px; padding: 12px 14px; margin-top: 16px; }
@@ -567,8 +567,8 @@ p { text-wrap: pretty; }
 /* ---------- Animaciones ---------- */
 @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes parpadeo { 50% { opacity: 0; } }
-@keyframes latido { 50% { box-shadow: 0 0 0 18px rgba(220, 38, 38, .12), 0 0 0 34px rgba(220, 38, 38, .05); } }
-@keyframes onda { 0%, 100% { height: 6px; } 50% { height: 24px; } }
+@keyframes latido { 50% { transform: scale(1.06); } }
+@keyframes onda { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 .revelar { opacity: 0; transform: translateY(14px); transition: opacity .6s ease-out, transform .6s ease-out; }
 .revelar.visto { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -622,6 +622,7 @@ p { text-wrap: pretty; }
 .idiomas-lista li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 15.5px; }
 .nota-idiomas { color: var(--muted); margin-top: 18px; max-width: 40em; }
 .nota-idiomas a { color: var(--brand); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .marca-nicho, .nota-idiomas a { color: #fb8a4c; } }
 .pie-idiomas { margin-top: 14px; font-size: 14.5px; }
 .pie-idiomas a[aria-current="true"] { font-weight: 700; text-decoration: underline; }
 
@@ -631,6 +632,8 @@ p { text-wrap: pretty; }
 .resena { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .resena blockquote { font-size: 16.5px; line-height: 1.55; }
 .resena figcaption { color: var(--muted); font-size: 14.5px; margin-top: auto; }
+.titulo-seccion + .entradilla { margin-top: 16px; }
+.hero .resenas-mini { margin: -10px 0 24px; }
 .resenas-mini { margin-top: 14px; font-size: 15px; color: var(--muted); }
 .resenas-mini a { color: inherit; }
 

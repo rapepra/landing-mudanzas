@@ -359,7 +359,7 @@ COMPARATIVA = {
         ("¿Puedo enviar el presupuesto de mudanza en inglés o en alemán?",
          "Con Presupuesta, sí: traduces el presupuesto terminado con un botón a {IDIOMAS}. Se traducen el PDF y el mensaje de WhatsApp."),
         ("¿Presupuesta hace facturas?",
-         "No. Hace presupuestos y lleva el control de lo cobrado y lo que te deben, pero no emite facturas. Puedes usarla junto a tu programa de facturación o tu gestoría."),
+         "Te las deja preparadas en borrador: sale del presupuesto aceptado en un clic y se lo mandas a tu gestoría por email. La factura oficial la emite tu gestoría o tu programa de facturación."),
     ],
 }
 

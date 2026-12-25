@@ -15,6 +15,7 @@ FUNCIONES = {
     "mis_precios": True,      # «Mis precios»: aprende tus precios
     "editar_ia": True,        # editar el presupuesto pidiéndoselo a la IA
     "cobros": True,           # clientes, estados y control de cobros
+    "facturas": True,         # borrador de factura desde el presupuesto o un cobro, y envío a la gestoría (no emite la oficial)
     # Pendientes de implementar en el panel (fase 2 del prompt de mudanzas)
     "inventario_m3": False,   # calculadora de m³ por inventario de muebles dentro del panel
     "distancia_km": False,    # origen, destino y km
@@ -197,7 +198,7 @@ LEGAL = {
 <table>
   <tr><th>Cuándo</th><th>Datos</th><th>Para qué</th><th>Base legal</th></tr>
   <tr><td>Te registras y usas Presupuesta</td><td>Nombre, email, contraseña (cifrada), datos de tu empresa (NIF, dirección, logo, IBAN, condiciones) y lo que introduces: clientes, servicios, presupuestos, precios y cobros</td><td>Prestarte el servicio</td><td>Contrato</td></tr>
-  <tr><td>Dictas o generas un presupuesto</td><td>El audio y el texto del trabajo</td><td>Pasar el audio a texto y generar las partidas</td><td>Contrato</td></tr>
+  <tr><td>Dictas o generas un presupuesto</td><td>El audio y el texto del trabajo; si lo traduces, los textos del presupuesto</td><td>Pasar el audio a texto, generar las partidas y traducirlas</td><td>Contrato</td></tr>
   <tr><td>Traduces un presupuesto</td><td>El texto del presupuesto</td><td>Traducirlo al idioma de tu cliente</td><td>Contrato</td></tr>
   <tr><td>Te suscribes</td><td>Datos de facturación (la tarjeta la gestiona Stripe; nunca la vemos)</td><td>Cobrar la suscripción y emitir facturas</td><td>Contrato y obligación legal</td></tr>
   <tr><td>Llegas desde un anuncio</td><td>Identificadores de campaña (utm, gclid, fbclid) asociados a tu registro</td><td>Saber qué campañas funcionan</td><td>Consentimiento e interés legítimo</td></tr>
@@ -215,6 +216,7 @@ LEGAL = {
   <li><strong>Anthropic</strong>: IA que genera, edita y traduce las partidas a partir de tu descripción.</li>
   <li><strong>OpenAI</strong>: transcripción del audio del dictado.</li>
   <li><strong>Stripe</strong>: cobros y facturas de la suscripción.</li>
+  <li><strong>Resend</strong>: envío de los correos de la aplicación, como los avisos y los borradores que mandas a tu gestoría.</li>
   <li><strong>Microsoft Clarity</strong>: medición del uso de la web, solo si lo aceptas.</li>{_PROVEEDORES_EXTRA}
 </ul>
 <p>Algunos están fuera del Espacio Económico Europeo (principalmente en EE. UU.). Las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo de la Comisión Europea. No vendemos tus datos.</p>
@@ -259,7 +261,7 @@ LEGAL = {
 <h2>4. Precio y pago</h2>
 <ul>
   <li>El cobro es por adelantado al inicio de cada mes, con tarjeta, a través de Stripe, que emite la factura con IVA y tu NIF o CIF.</li>
-  <li>El plan incluye hasta 100 presupuestos generados con IA al mes por cuenta. Para más volumen o varias personas hay planes a medida.</li>
+  <li>El plan incluye presupuestos con IA ilimitados dentro de un uso normal por parte de un profesional. Para evitar abusos hay topes técnicos altos; si alguna vez los alcanzas, escríbenos y lo revisamos.</li>
   <li>Si cambiamos el precio, te avisaremos con al menos 30 días de antelación y podrás darte de baja antes.</li>
 </ul>
 

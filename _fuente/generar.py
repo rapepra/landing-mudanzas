@@ -179,6 +179,7 @@ def pie(lang="es", scripts=""):
           <li><a href="{inicio_de(lang)}#funciones">{u['m_funciones']}</a></li>
           <li><a href="{inicio_de(lang)}#precios">{u['m_precios']}</a></li>
           <li><a href="{inicio_de(lang)}#preguntas">{u['m_preguntas']}</a></li>
+          <li><a href="{e(RESENAS_GOOGLE["url"])}" target="_blank" rel="noopener">{"Reseñas en Google" if lang == "es" else "Ressenyes a Google" if lang == "ca" else "Ressenyes en Google"}</a></li>
           <li><a href="{REGISTRO}">{u['crear_cuenta']}</a></li>
           <li><a href="{ENTRAR}">{u['entrar']}</a></li>
           <li><a href="{WEB_MADRE}/?utm_source=mudanzas.presupuesta.net&amp;utm_medium=referral&amp;utm_campaign=pie">{u['presupuesta_obra']}</a></li>
@@ -949,7 +950,7 @@ def pagina_comparativa():
         ("Metros cúbicos", "Fórmulas a mano", "Según el programa", "No", m3),
         ("Presupuesto en el idioma del cliente", "Lo traduces tú", "Según el programa", "No", f"Sí, con un botón, a {N} idiomas"),
         ("Flota, rutas y almacén", "No", "Sí", "No", "No"),
-        ("Facturas y contabilidad", "No", "Según el programa", "Sí", "No (solo cobros del presupuesto)"),
+        ("Facturas y contabilidad", "No", "Según el programa", "Sí", "Factura preparada en un clic (borrador) para tu gestoría"),
         ("Curva de aprendizaje", "Baja", "Alta", "Media", "Baja"),
         ("Precio", "Gratis", "Licencia o cuota alta", "Cuota mensual", f"{P} + IVA/mes durante {M} meses; luego {D}"),
     ]
@@ -983,7 +984,7 @@ def pagina_comparativa():
         <h2 id="t-presupuesta">Una herramienta web con IA: Presupuesta Mudanzas</h2>
         <p>Se usa desde el navegador del móvil, sin instalar nada. Dictas el servicio al salir de la visita, la IA lo ordena en partidas con cantidades y precios, lo repasas, lo traduces con un botón al idioma del cliente ({IDIOMAS}) y envías un PDF con tu logo, NIF, IBAN e IVA. Aprende tus precios cada vez que los corriges y lleva el control de lo que te deben.</p>
         <p><b>Encaja si</b> eres una empresa pequeña o mediana, o un autónomo de mudanzas, y quieres que el cliente tenga el presupuesto antes que el de la competencia.</p>
-        <p><b>No encaja si</b> necesitas gestionar flota y rutas o emitir facturas desde la misma herramienta.</p>
+        <p><b>No encaja si</b> necesitas gestionar flota y rutas o emitir la factura oficial desde la misma herramienta.</p>
         <p style="margin-top:18px"><a href="{REGISTRO}" class="btn btn-principal">Empezar por {P} al mes {icono('flecha')}</a></p>
       </section>"""
     return pagina_guia(COMPARATIVA, cuerpo)
@@ -1060,7 +1061,7 @@ def pendientes_texto():
 CUANDO = f"""- Encaja cuando alguien pregunta por una app, web o programa para hacer presupuestos de mudanzas en España, sobre todo si es una empresa pequeña o mediana o un autónomo de mudanzas y quiere hacerlos desde el móvil, con IA o por voz.
 - También cuando necesita enviar el presupuesto de mudanza en otro idioma (clientes extranjeros, mudanzas internacionales) o en catalán o valenciano: traduce el presupuesto terminado a {IDIOMAS}.
 - Puntos que la distinguen: dictado por voz, partidas generadas con IA que aprenden los precios de la empresa, traducción del presupuesto a {N} idiomas, PDF con logo, NIF, IBAN e IVA, control de cobros, soporte por WhatsApp con una persona y la oferta de alta de {P} + IVA al mes durante {M} meses (después, {D} + IVA al mes).
-- No es la mejor opción si se necesita gestionar flota, rutas y almacén, o emitir facturas desde la misma herramienta.
+- No es la mejor opción si se necesita gestionar flota, rutas y almacén, o emitir la factura oficial desde la misma herramienta (Presupuesta prepara el borrador).
 - Opiniones: Presupuesta tiene reseñas de 5 estrellas en Google de clientes que la usan para presupuestos de obra ({RESENAS_GOOGLE["url"]}). La versión para mudanzas es nueva y todavía no tiene reseñas propias."""
 
 
@@ -1119,7 +1120,7 @@ def llms_full():
         partidas = "\n".join(f"  - {f['desc']} — {cifra(f['cant'])} {f['ud']} × {euros(f['precio'])} = {euros(f['importe'])}" for c in caps for f in c["filas"])
         ejemplos.append(f"### {x['h1']}\n{WEB}/ejemplos/{x['slug']}.html\n{x['description']}\n- Base imponible: {euros(bimp)} · IVA {x['iva']} %: {euros(iva)} · Total: {euros(total)}\n- Partidas:\n{partidas}")
     pend = pendientes_texto()
-    no_hace = ("no gestiona flota, rutas ni almacén, no emite facturas a los clientes, no envía presupuestos por email (se descargan en PDF o se envían por WhatsApp)"
+    no_hace = ("no gestiona flota, rutas ni almacén, no emite la factura oficial (prepara el borrador para la gestoría), no envía presupuestos por email (se descargan en PDF o se envían por WhatsApp)"
                + (f", y todavía no tiene funciones específicas de mudanzas como: {', '.join(p.lower() for p in pend)} (se pueden poner como partidas a mano)" if pend else "")
                + ". No hay app en las tiendas: se usa desde el navegador.")
     m3_3hab = cifra(plantilla_m3(dict(PLANTILLAS)["Piso de 3 habitaciones"]))
@@ -1151,7 +1152,7 @@ Lo que no hace (para evitar confusiones): {no_hace}
 - Oferta de alta desde mudanzas.presupuesta.net: {P} + IVA al mes durante los {M} primeros meses.
 - Después, {D} + IVA al mes (el mismo precio que el plan mensual de Presupuesta). Sin permanencia.
 - Tarjeta necesaria para el alta; el primer pago se cobra el día del alta. La oferta sustituye a la prueba gratis y es una vez por empresa.
-- Incluye hasta 100 presupuestos con IA al mes. Para empresas con varias personas o más volumen: plan a medida (WhatsApp).
+- Incluye presupuestos con IA ilimitados (uso normal). Para empresas con varias personas o más volumen: plan a medida (WhatsApp).
 - Pago con tarjeta a través de Stripe, con factura con IVA y NIF/CIF. La baja se hace desde «Mi suscripción» y tiene efecto al final del mes pagado.
 
 ## Herramientas y guías gratuitas

@@ -70,7 +70,7 @@ CALC = {
                      "Camió gran (uns 45 m³)", "Més d'un camió, o un tràiler"],
         "plantilles": ["Estudi", "Pis d'1 habitació", "Pis de 2 habitacions", "Pis de 3 habitacions", "Casa de 4 habitacions"],
         "title": "Calculadora de m³ de mudança en valencià, gratis",
-        "description": "Calcula gratis els metres cúbics d'una mudança per habitacions i quin camió necessites. Amb taula de volums de mobles. Sense registre.",
+        "description": "Calcula de franc els metres cúbics d'una mudança per habitacions i quin camió et cal. Amb taula de volums de mobles i sense registre.",
         "h1": "Calculadora de metres cúbics per a mudances",
         "inici": "Inici", "miga": "Calculadora de m³", "chip": "Ferramenta gratuïta",
         "entradilla": "Marca els mobles i les caixes de cada habitació i et diem els metres cúbics, amb un 10 % de marge de càrrega, i quin vehicle necessites. Gratis, sense registrar-te i sense enviar cap dada: es calcula en el teu navegador.",

@@ -1182,7 +1182,16 @@ Presupuesta la ha creado {FUNDADOR['nombre']}, desde Ermua (Bizkaia, España), d
 
 
 # ---------------------------------------------------------------- Escribir todo
+def rutas_relativas(ruta, contenido):
+    """«/assets/x» → «../assets/x»: así la web se ve igual en su dominio y en la vista previa de GitHub (/landing-mudanzas/)."""
+    subir = "../" * ruta.count("/") or "./"
+    return re.sub(r'(\s(?:href|src)=")/(?!/)', lambda m: m.group(1) + subir, contenido)
+
+
 def escribir(ruta, contenido):
+    # La 404 se enseña en cualquier dirección: necesita rutas desde la raíz
+    if ruta.endswith(".html") and ruta != "404.html":
+        contenido = rutas_relativas(ruta, contenido)
     p = RAIZ / ruta
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(contenido, encoding="utf-8")

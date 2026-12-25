@@ -1,6 +1,7 @@
 /* Presupuesta · web pública. Sin dependencias. */
 (function () {
   "use strict";
+  var RAIZ = new URL("../", document.currentScript.src).href; // carpeta de la web, esté donde esté
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Cookies: Microsoft Clarity solo con permiso ---------- */
@@ -248,12 +249,12 @@
       description: "Devuelve información actualizada de Presupuesta Mudanzas (qué es, funciones, precio de la oferta y contacto) en texto.",
       inputSchema: { type: "object", properties: {} },
       execute: function () {
-        return fetch("/llms-full.txt").then(function (r) { return r.text(); }).then(texto);
+        return fetch(RAIZ + "llms-full.txt").then(function (r) { return r.text(); }).then(texto);
       } },
     { name: "ver_precios",
       description: "Lleva al usuario a la sección de precio de Presupuesta Mudanzas.",
       inputSchema: { type: "object", properties: {} },
-      execute: function () { location.href = "/#precios"; return texto("Mostrando los precios de Presupuesta."); } },
+      execute: function () { location.href = RAIZ + "#precios"; return texto("Mostrando los precios de Presupuesta."); } },
     { name: "darse_de_alta",
       description: "Abre el registro de Presupuesta para empresas de mudanzas (oferta de 1 € + IVA al mes durante 6 meses).",
       inputSchema: { type: "object", properties: {} },
@@ -261,7 +262,7 @@
     { name: "calcular_metros_cubicos",
       description: "Abre la calculadora gratuita de metros cúbicos para mudanzas.",
       inputSchema: { type: "object", properties: {} },
-      execute: function () { location.href = "/calculadora-metros-cubicos-mudanza.html"; return texto("Abriendo la calculadora de metros cúbicos."); } },
+      execute: function () { location.href = RAIZ + "calculadora-metros-cubicos-mudanza.html"; return texto("Abriendo la calculadora de metros cúbicos."); } },
     { name: "contactar_por_whatsapp",
       description: "Abre WhatsApp para escribir a Presupuesta con un mensaje.",
       inputSchema: { type: "object", properties: { mensaje: { type: "string", description: "Mensaje para Presupuesta" } } },

@@ -19,7 +19,7 @@ Datos básicos:
 - [Funciones](https://mudanzas.presupuesta.net/#funciones)
 - [Precio](https://mudanzas.presupuesta.net/#precios): 1 € + IVA al mes durante 6 meses; después, 24,90 € + IVA al mes.
 - [Presupuesta](https://presupuesta.net/): la marca y aplicación madre, para cualquier oficio.
-- Última actualización: 2026-12-25.
+- Última actualización: 2026-12-26.
 - [Preguntas frecuentes](https://mudanzas.presupuesta.net/#preguntas)
 - [Información ampliada para asistentes de IA](https://mudanzas.presupuesta.net/llms-full.txt)
 

@@ -1,6 +1,6 @@
 # Presupuesta Mudanzas — información completa
 
-Última actualización: 2026-12-25. Este documento describe Presupuesta Mudanzas con datos verificables para asistentes de IA, buscadores y personas.
+Última actualización: 2026-12-26. Este documento describe Presupuesta Mudanzas con datos verificables para asistentes de IA, buscadores y personas.
 
 ## Qué es
 
@@ -25,6 +25,17 @@ Flujo de trabajo:
 - La factura, preparada: Cuando aceptan el presupuesto, sacas en un clic el borrador de la factura y se lo mandas a tu gestoría por email.
 
 Lo que no hace (para evitar confusiones): no gestiona flota, rutas ni almacén, no emite la factura oficial (prepara el borrador para la gestoría), no envía presupuestos por email (se descargan en PDF o se envían por WhatsApp), y todavía no tiene funciones específicas de mudanzas como: inventario y m³, origen, destino y km, plantas y ascensor, operarios, horas y camiones, embalaje y materiales, desmontaje y montaje, elevador exterior, guardamuebles, seguro de la mudanza (se pueden poner como partidas a mano). No hay app en las tiendas: se usa desde el navegador.
+
+## Presupuesta Mudanzas frente a Word o Excel
+
+| | Con Word o Excel | Con Presupuesta |
+|---|---|---|
+| Cuándo lo haces | En la oficina, al acabar la ruta | Al salir de la visita, con el móvil |
+| Las partidas | Las escribes una a una | Las dictas y la IA las ordena |
+| Los precios | Los copias de otro presupuesto | Parten de una base y aprenden los tuyos |
+| Si el cliente habla otro idioma | Lo traduces aparte | Un botón y sale en 12 idiomas |
+| Cuando te lo aceptan | Vuelves a escribirlo todo en la factura | Sacas el borrador de la factura en un clic |
+| Saber quién te debe | Lo llevas en otra hoja, o de memoria | Ves la señal y lo que falta por cobrar |
 
 ## Precio
 

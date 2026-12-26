@@ -37,7 +37,7 @@ WHATSAPP_VISIBLE = "623 81 09 68"
 EMAIL = "asistente@presupuesta.net"
 INDEXNOW = "9c4e2b7a51d84f0e8a3f6d2c71b05e94"
 # Fecha de última modificación real del contenido: cámbiala solo cuando cambies textos.
-HOY = "2026-12-25"
+HOY = "2026-12-26"
 PUBLICADO = "2026-12-24"
 import hashlib as _h, pathlib as _pl
 VERSION = _h.md5(b"".join(f.read_bytes() for f in sorted((_pl.Path(__file__).parent.parent / "assets").glob("*.*")))).hexdigest()[:8]
@@ -671,6 +671,15 @@ def guias_tarjetas(lang="es"):
                    else tarjeta(f"/{a}", T["chip_guia"], t, d) for a, t, d in SATELITES[:3])
 
 
+def tabla_comparacion(t):
+    """Antes (Word o Excel) y ahora. Los role= mantienen la tabla accesible cuando el CSS la apila en el móvil."""
+    que, sin, con = t["cmp_cab"]
+    filas = "".join(f'<tr role="row"><th role="rowheader" scope="row">{e(a)}</th><td role="cell">{e(b)}</td><td role="cell" class="con">{e(c)}</td></tr>'
+                    for a, b, c in t["cmp_filas"])
+    return (f'<table class="antes-ahora" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr-only">{e(que)}</span></th>'
+            f'<th role="columnheader" scope="col">{e(sin)}</th><th role="columnheader" scope="col" class="con">{e(con)}</th></tr></thead><tbody role="rowgroup">{filas}</tbody></table>')
+
+
 def pagina_inicio(lang):
     t = INICIO[lang]
     plantilla = (RAIZ / "_fuente" / "inicio.html").read_text(encoding="utf-8")
@@ -689,7 +698,7 @@ def pagina_inicio(lang):
         "REGISTRO": REGISTRO, "EMAIL": EMAIL, "RAIZ": "/",
         "WHATSAPP_URL": wa(UI[lang]["wa_msg"]), "WHATSAPP_EMPRESA": wa(t["emp_wa"]), "WHATSAPP_VISIBLE": WHATSAPP_VISIBLE,
         "DEMO_PARTIDAS": demo_partidas(), "DEMO_TOTAL": euros(total_demo), "DEMO_TOTAL_NUM": f"{total_demo:.2f}", "DEMO_PDF": demo_pdf(lang),
-        "PASOS": pasos, "FUNCIONES": funciones, "IDIOMAS_CHIPS": chips_idiomas(), "ENLACE_TRADUCIR": f"/{TRADUCIR['archivo']}",
+        "PASOS": pasos, "COMPARACION": tabla_comparacion(t), "FUNCIONES": funciones, "IDIOMAS_CHIPS": chips_idiomas(), "ENLACE_TRADUCIR": f"/{TRADUCIR['archivo']}",
         "GUIAS": guias_tarjetas(lang), "EJEMPLOS": "".join(tarjeta_ejemplo(x) for x in EJEMPLOS[:3]),
         "RESENAS": resenas_seccion(lang), "RESENAS_MINI": resenas_mini(lang),
         "PRECIO_OFERTA": P, "PRECIO_DESPUES": euros(OFERTA["despues"]),
@@ -1113,6 +1122,10 @@ Datos básicos:
 """
 
 
+COMPARACION_MD = ("## Presupuesta Mudanzas frente a Word o Excel\n\n| | Con Word o Excel | Con Presupuesta |\n|---|---|---|\n"
+                  + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in INICIO["es"]["cmp_filas"]))
+
+
 def llms_full():
     faq = "\n\n".join(f"### {rellenar(q)}\n{rellenar(a)}" for k, q, a in PREGUNTAS["es"] if activa(k))
     ejemplos = []
@@ -1147,6 +1160,8 @@ Flujo de trabajo:
 {funciones_texto()}
 
 Lo que no hace (para evitar confusiones): {no_hace}
+
+{COMPARACION_MD}
 
 ## Precio
 
